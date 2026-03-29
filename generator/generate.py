@@ -592,12 +592,14 @@ def generate_cdef():
                '-I' + include_vulkan_path,
                '-I' + include_vkvideo,
                '-o' + out_file,
-               '-DVK_USE_PLATFORM_XCB_KHR',
-               '-DVK_USE_PLATFORM_WAYLAND_KHR',
-               '-DVK_USE_PLATFORM_ANDROID_KHR',
-               '-DVK_USE_PLATFORM_WIN32_KHR',
-               '-DVK_USE_PLATFORM_XLIB_KHR',
+            #    '-DVK_USE_PLATFORM_XCB_KHR',
+            #    '-DVK_USE_PLATFORM_WAYLAND_KHR',
+            #    '-DVK_USE_PLATFORM_ANDROID_KHR',
+            #    '-DVK_USE_PLATFORM_WIN32_KHR',
+            #    '-DVK_USE_PLATFORM_XLIB_KHR',
+               '-DVK_USE_PLATFORM_MACOS_MVK',
                header]
+    print(' '.join(command))
     subprocess.run(command, check=True)
 
 

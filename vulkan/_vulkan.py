@@ -6,7 +6,6 @@ from vulkan._vulkancache import ffi
 
 
 _weakkey_dict = _weakref.WeakKeyDictionary()
-PY3 = sys.version_info >= (3, 0)
 
 
 class ProcedureNotFoundError(Exception):
@@ -25,13 +24,10 @@ def _cstr(x):
     if 'item' not in dir(t) or t.item.cname != 'char':
         return x
 
-    if PY3:
-        try:
-            return ffi.string(x).decode('ascii')
-        except UnicodeDecodeError:
-            return ffi.string(x).decode('utf-8')
-    else:
-        return ffi.string(x)
+    try:
+        return ffi.string(x).decode('ascii')
+    except UnicodeDecodeError:
+        return ffi.string(x).decode('utf-8')
 
 
 class StrWrap(object):

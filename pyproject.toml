@@ -1,0 +1,33 @@
+[project]
+name = "vulkan"
+version = "1.3.275.1"
+description = "Ultimate Python binding for Vulkan API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cffi>=1.17.1",
+]
+
+[project.urls]
+homepage = "https://github.com/realitix/vulkan"
+
+
+[build-system]
+build-backend = "hatchling.build"
+requires = [
+    "hatchling>=1.27.0",
+    "cffi>=1.17.1",
+]
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build_hook.py"
+
+[dependency-groups]
+dev = [
+    "hatchling>=1.27.0",
+    "inflection>=0.5.1",
+    "jinja2>=3.1.6",
+    "pysdl2>=0.9.17",
+    "pysdl2-dll>=2.32.0",
+    "xmltodict>=0.14.2",
+]
